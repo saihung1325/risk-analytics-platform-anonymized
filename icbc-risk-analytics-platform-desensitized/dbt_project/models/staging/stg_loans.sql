@@ -1,0 +1,1 @@
+select loan_id, customer_id, branch_id, upper(loan_product) loan_product, principal_amount, outstanding_amount, overdue_days, upper(loan_status) loan_status, start_date, maturity_date, {{ audit_columns() }} from {{ source('raw_banking','LOANS') }}

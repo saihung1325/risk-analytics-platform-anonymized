@@ -1,0 +1,1 @@
+select account_id, customer_id, branch_id, upper(account_type) account_type, upper(currency_code) currency_code, upper(account_status) account_status, opened_date, {{ audit_columns() }} from {{ source('raw_banking','ACCOUNTS') }}

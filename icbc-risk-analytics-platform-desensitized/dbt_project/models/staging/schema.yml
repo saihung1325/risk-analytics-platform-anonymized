@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: kyc_risk_rating
+        tests:
+          - accepted_values:
+              values: ['LOW','MEDIUM','HIGH']
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: account_status
+        tests:
+          - accepted_values:
+              values: ['ACTIVE','DORMANT','CLOSED']
+  - name: stg_transactions
+    columns:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: amount
+        tests: [not_null]
+      - name: transaction_status
+        tests:
+          - accepted_values:
+              values: ['SUCCESS','FAILED','PENDING']
+  - name: stg_loans
+    columns:
+      - name: loan_id
+        tests: [not_null, unique]
+      - name: loan_status
+        tests:
+          - accepted_values:
+              values: ['CURRENT','OVERDUE','NON_PERFORMING','CLOSED']

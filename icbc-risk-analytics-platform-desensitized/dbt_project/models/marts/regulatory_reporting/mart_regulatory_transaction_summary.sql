@@ -1,0 +1,1 @@
+select date_trunc('month', transaction_date) as reporting_month, currency_code, transaction_type, count(*) transaction_count, sum(amount) total_amount, sum(high_value_transaction_flag) high_value_transaction_count, sum(cross_border_flag) cross_border_transaction_count, {{ audit_columns() }} from {{ ref('fact_transactions') }} group by 1,2,3

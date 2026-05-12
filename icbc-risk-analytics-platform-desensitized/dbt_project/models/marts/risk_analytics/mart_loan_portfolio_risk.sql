@@ -1,0 +1,1 @@
+select branch_id, loan_product, credit_stage, count(*) loan_count, sum(principal_amount) principal_amount, sum(outstanding_amount) outstanding_amount, avg(overdue_days) avg_overdue_days, {{ audit_columns() }} from {{ ref('fact_loan_exposure') }} group by 1,2,3

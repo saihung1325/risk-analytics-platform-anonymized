@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: dim_account
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+  - name: fact_transactions
+    columns:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+  - name: fact_loan_exposure
+    columns:
+      - name: loan_id
+        tests: [not_null, unique]
+      - name: credit_stage
+        tests:
+          - accepted_values:
+              values: ['STAGE_1','STAGE_2','STAGE_3']

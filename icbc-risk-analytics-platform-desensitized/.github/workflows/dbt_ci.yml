@@ -1,0 +1,23 @@
+name: dbt-ci
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+jobs:
+  validate-dbt-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Install dbt packages
+        run: cd dbt_project && dbt deps
+      - name: Parse dbt project
+        run: cd dbt_project && dbt parse --profiles-dir .
+        env:
+          SNOWFLAKE_ACCOUNT: dummy
+          SNOWFLAKE_USER: dummy
+          SNOWFLAKE_PASSWORD: dummy

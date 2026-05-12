@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: raw_banking
+    database: ICBC_BANKING_ANALYTICS
+    schema: RAW
+    loaded_at_field: loaded_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    tables:
+      - name: CUSTOMERS
+      - name: ACCOUNTS
+      - name: TRANSACTIONS
+      - name: LOANS
+      - name: BRANCHES

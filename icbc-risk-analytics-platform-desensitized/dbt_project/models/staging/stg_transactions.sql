@@ -1,0 +1,1 @@
+select transaction_id, account_id, transaction_ts, upper(transaction_type) transaction_type, upper(channel) channel, amount, upper(currency_code) currency_code, upper(counterparty_country) counterparty_country, upper(transaction_status) transaction_status, {{ audit_columns() }} from {{ source('raw_banking','TRANSACTIONS') }}

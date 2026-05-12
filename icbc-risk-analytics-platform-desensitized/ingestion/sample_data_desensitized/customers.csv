@@ -1,0 +1,6 @@
+customer_id,customer_name,customer_segment,kyc_risk_rating,onboarding_date,country_code
+C0001,Li Wei,Premier,LOW,2019-01-15,CN
+C0002,Chen Fang,Mass,HIGH,2021-07-04,CN
+C0003,Wong Ka Ming,SME,MEDIUM,2020-11-20,HK
+C0004,Zhang Min,Private Banking,LOW,2018-05-30,CN
+C0005,Global Trading Ltd,Corporate,HIGH,2022-02-18,SG

@@ -1,0 +1,20 @@
+name: icbc_enterprise_risk_analytics
+version: '1.0.0'
+config-version: 2
+profile: icbc_enterprise_risk_analytics
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+models:
+  icbc_enterprise_risk_analytics:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    core:
+      +schema: CORE
+      +materialized: table
+    marts:
+      +schema: MARTS
+      +materialized: table
